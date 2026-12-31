@@ -1,0 +1,4 @@
+project_id = "vyom-websolutions"
+
+[functions.submit-public-form]
+verify_jwt = false
