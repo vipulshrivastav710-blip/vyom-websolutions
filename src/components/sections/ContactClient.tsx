@@ -2,7 +2,7 @@
 
 import { Suspense } from "react";
 import { useSearchParams } from "next/navigation";
-import { Clock, Mail, MapPin, ShieldCheck } from "lucide-react";
+import { Clock, Mail, MapPin, Phone, ShieldCheck } from "lucide-react";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { EnquiryForm } from "@/components/sections/EnquiryForm";
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
@@ -68,6 +68,21 @@ export function ContactClient() {
                     )}
                   </div>
                 </div>
+
+                {contact.phone_display && (
+                  <div className="flex items-start gap-3">
+                    <Phone className="mt-0.5 h-4 w-4 shrink-0 text-electric-600" aria-hidden="true" />
+                    <div>
+                      <p className="font-semibold text-navy-950">Phone</p>
+                      <a
+                        href={`tel:${contact.phone_display.replace(/[^0-9+]/g, "")}`}
+                        className="text-electric-600 hover:underline focus-ring rounded"
+                      >
+                        {contact.phone_display}
+                      </a>
+                    </div>
+                  </div>
+                )}
 
                 <div className="flex items-start gap-3">
                   <Clock className="mt-0.5 h-4 w-4 shrink-0 text-electric-600" aria-hidden="true" />

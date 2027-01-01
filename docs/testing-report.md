@@ -2,7 +2,7 @@
 
 Date: January 1, 2027  
 Live Deployment: `https://vyom-websolutions.pages.dev`  
-GitHub Repository: `https://github.com/vipulshrivastav710-blip/vyom-websolutions` (private)  
+GitHub Repository: `https://github.com/vipulshrivastav710-blip/vyom-websolutions` (public)  
 Supabase Project: `vyom-websolutions` (`czqrgoucuuadzzewqjnb`, region `ap-south-1` Mumbai)
 
 ## Automated Checks
