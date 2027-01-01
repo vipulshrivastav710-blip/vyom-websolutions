@@ -7,7 +7,7 @@ import {
   pilotRequestSchema,
 } from "@/lib/validation/schemas";
 import { submitPublicForm } from "@/lib/supabase/forms";
-import { isSupabaseConfigured } from "@/lib/supabase/client";
+import { isPublicSupabaseConfigured } from "@/lib/supabase/public-rest";
 import { TurnstileWidget } from "@/components/ui/TurnstileWidget";
 
 export function PilotRequestForm() {
@@ -31,7 +31,7 @@ export function PilotRequestForm() {
 
   const onVerify = useCallback((t: string) => setTurnstileToken(t), []);
   const onExpire = useCallback(() => setTurnstileToken(""), []);
-  const configured = isSupabaseConfigured();
+  const configured = isPublicSupabaseConfigured();
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();

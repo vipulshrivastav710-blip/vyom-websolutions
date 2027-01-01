@@ -48,10 +48,10 @@ export function Header() {
       )}
 
       <div
-        className={`transition-all duration-300 ${
+        className={`transition-colors duration-200 ${
           darkSurface
-            ? "bg-navy-950/60 backdrop-blur-md border-b border-white/10"
-            : "bg-white/90 backdrop-blur-xl border-b border-slate-200/80 shadow-[0_8px_30px_rgba(7,20,38,0.06)]"
+            ? "bg-navy-950/70 backdrop-blur-sm border-b border-white/10"
+            : "bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-[0_6px_24px_rgba(7,20,38,0.05)]"
         }`}
       >
         <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
@@ -69,6 +69,7 @@ export function Header() {
                 <Link
                   key={link.href}
                   href={link.href}
+                  prefetch={false}
                   className={`rounded-lg px-3.5 py-2 text-sm font-medium transition-colors focus-ring ${
                     active
                       ? darkSurface
@@ -88,7 +89,8 @@ export function Header() {
           <div className="hidden items-center gap-3 lg:flex">
             <Link
               href="/contact"
-              className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2.5 text-sm font-semibold transition-all focus-ring ${
+              prefetch={false}
+              className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2.5 text-sm font-semibold transition-colors focus-ring ${
                 darkSurface
                   ? "bg-electric-600 text-white hover:bg-blue-500 shadow-[0_8px_24px_rgba(37,99,235,0.35)]"
                   : "bg-navy-950 text-white hover:bg-navy-900 shadow-sm"
@@ -139,6 +141,7 @@ export function Header() {
                   <Link
                     key={link.href}
                     href={link.href}
+                    prefetch={false}
                     onClick={() => setMobileOpen(false)}
                     className={`rounded-xl px-4 py-3 text-base font-medium transition-colors focus-ring ${
                       active

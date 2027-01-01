@@ -3,6 +3,7 @@ import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import "@/styles/globals.css";
 import { SiteFrame } from "@/components/layout/SiteFrame";
 import { buildOrganizationJsonLd, SITE_URL } from "@/lib/seo/metadata";
+import { getPublicSupabaseOrigin } from "@/lib/supabase/public-rest";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -61,12 +62,21 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   const orgJsonLd = buildOrganizationJsonLd();
+  const supabaseOrigin = getPublicSupabaseOrigin();
 
   return (
     <html
       lang="en"
       className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable}`}
     >
+      <head>
+        {supabaseOrigin && (
+          <>
+            <link rel="preconnect" href={supabaseOrigin} crossOrigin="anonymous" />
+            <link rel="dns-prefetch" href={supabaseOrigin} />
+          </>
+        )}
+      </head>
       <body className="font-sans text-ink antialiased selection:bg-electric-600/20 selection:text-navy-950">
         <script
           type="application/ld+json"

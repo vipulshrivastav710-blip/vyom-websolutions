@@ -8,7 +8,7 @@ import {
   enquirySchema,
 } from "@/lib/validation/schemas";
 import { submitPublicForm } from "@/lib/supabase/forms";
-import { isSupabaseConfigured } from "@/lib/supabase/client";
+import { isPublicSupabaseConfigured } from "@/lib/supabase/public-rest";
 import { TurnstileWidget } from "@/components/ui/TurnstileWidget";
 
 interface EnquiryFormProps {
@@ -49,7 +49,7 @@ export function EnquiryForm({ defaultService = "Business Website Development" }:
     setTurnstileToken("");
   }, []);
 
-  const configured = isSupabaseConfigured();
+  const configured = isPublicSupabaseConfigured();
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();

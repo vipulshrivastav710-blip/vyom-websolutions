@@ -6,6 +6,7 @@ import { Edit3, Eye, EyeOff, Plus, Save, Trash2, X } from "lucide-react";
 import { AdminShell } from "@/components/admin/AdminShell";
 import { ImageUploader } from "@/components/admin/ImageUploader";
 import { getSupabaseBrowserClient } from "@/lib/supabase/client";
+import { invalidateProjectsCache } from "@/components/sections/PortfolioShowcase";
 import type { ProjectRow } from "@/types/database";
 
 export default function AdminProjectsPage() {
@@ -61,6 +62,7 @@ export default function AdminProjectsPage() {
       setError(updErr.message);
       return;
     }
+    invalidateProjectsCache();
     loadProjects();
   }
 
@@ -76,6 +78,7 @@ export default function AdminProjectsPage() {
       setError(delErr.message);
       return;
     }
+    invalidateProjectsCache();
     loadProjects();
   }
 
@@ -113,6 +116,7 @@ export default function AdminProjectsPage() {
       return;
     }
     setEditing(null);
+    invalidateProjectsCache();
     loadProjects();
   }
 

@@ -4,7 +4,15 @@ import { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, FolderOpen } from "lucide-react";
-import { getSupabaseBrowserClient, isSupabaseConfigured } from "@/lib/supabase/client";
+import {
+  fetchPublicRestJson,
+  isPublicSupabaseConfigured,
+  readCachedValue,
+} from "@/lib/supabase/public-rest";
+import {
+  PROJECTS_LIST_CACHE_KEY,
+  type ProjectCardItem,
+} from "@/components/sections/PortfolioShowcase";
 import type { ProjectRow } from "@/types/database";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 
@@ -22,13 +30,12 @@ function resolveSlug(querySlug: string): string {
 function PortfolioDetailInner() {
   const searchParams = useSearchParams();
   const querySlug = searchParams.get("slug")?.trim() ?? "";
-  const [project, setProject] = useState<ProjectRow | null>(null);
-  const [loading, setLoading] = useState<boolean>(() => isSupabaseConfigured());
+  const [project, setProject] = useState<Partial<ProjectRow> | null>(null);
+  const [loading, setLoading] = useState<boolean>(() => isPublicSupabaseConfigured());
 
   useEffect(() => {
     const targetSlug = resolveSlug(querySlug);
-    const supabase = getSupabaseBrowserClient();
-    if (!supabase) return;
+    if (!isPublicSupabaseConfigured()) return;
 
     if (!targetSlug) {
       const t = window.setTimeout(() => setLoading(false), 0);
@@ -36,19 +43,40 @@ function PortfolioDetailInner() {
     }
 
     let active = true;
-    supabase
-      .from("projects")
-      .select(
-        "id, title, slug, category, description, technologies, image_urls, project_url, case_study, published, created_at, updated_at",
-      )
-      .eq("slug", targetSlug)
-      .eq("published", true)
-      .maybeSingle()
-      .then(({ data }) => {
+
+    // Immediately hydrate header/summary from cached list if present
+    const listCache = readCachedValue<ProjectCardItem[]>(PROJECTS_LIST_CACHE_KEY);
+    const previewMatch = listCache?.data?.find((p) => p.slug === targetSlug);
+    if (previewMatch) {
+      const t = window.setTimeout(() => {
         if (!active) return;
-        setProject((data as ProjectRow) ?? null);
+        setProject((prev) => prev ?? previewMatch);
         setLoading(false);
+      }, 0);
+      // Fetch full record (with case_study) in background
+      fetchPublicRestJson<ProjectRow[]>(
+        `projects_detail_${targetSlug}`,
+        `projects?select=id,title,slug,category,description,technologies,image_urls,project_url,case_study,created_at&slug=eq.${encodeURIComponent(targetSlug)}&published=eq.true&limit=1`,
+        { ttlMs: 120_000, timeoutMs: 5000 },
+      ).then((rows) => {
+        if (!active) return;
+        if (rows?.[0]) setProject(rows[0]);
       });
+      return () => {
+        active = false;
+        window.clearTimeout(t);
+      };
+    }
+
+    fetchPublicRestJson<ProjectRow[]>(
+      `projects_detail_${targetSlug}`,
+      `projects?select=id,title,slug,category,description,technologies,image_urls,project_url,case_study,created_at&slug=eq.${encodeURIComponent(targetSlug)}&published=eq.true&limit=1`,
+      { ttlMs: 120_000, timeoutMs: 5000 },
+    ).then((rows) => {
+      if (!active) return;
+      setProject(rows?.[0] ?? null);
+      setLoading(false);
+    });
 
     return () => {
       active = false;
@@ -58,7 +86,7 @@ function PortfolioDetailInner() {
   if (loading) {
     return (
       <section className="mx-auto max-w-5xl px-4 pb-24 pt-36 sm:px-6 lg:px-8">
-        <div className="h-96 animate-pulse rounded-3xl bg-slate-100" />
+        <div className="h-80 animate-pulse rounded-3xl bg-slate-100" />
       </section>
     );
   }
@@ -78,6 +106,7 @@ function PortfolioDetailInner() {
         </p>
         <Link
           href="/portfolio"
+          prefetch={false}
           className="mt-6 inline-flex items-center gap-2 rounded-xl bg-navy-950 px-5 py-2.5 text-sm font-semibold text-white hover:bg-navy-900 focus-ring"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
@@ -96,7 +125,7 @@ function PortfolioDetailInner() {
             items={[
               { label: "Home", href: "/" },
               { label: "Portfolio", href: "/portfolio" },
-              { label: project.title },
+              { label: project.title ?? "Project" },
             ]}
           />
           <span className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-cyan-accent">
@@ -122,6 +151,7 @@ function PortfolioDetailInner() {
             )}
             <Link
               href="/portfolio"
+              prefetch={false}
               className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/6 px-5 py-2.5 text-sm font-semibold text-white hover:bg-white/12 focus-ring"
             >
               <ArrowLeft className="h-4 w-4" aria-hidden="true" />
@@ -133,7 +163,7 @@ function PortfolioDetailInner() {
 
       <section className="bg-white py-16 lg:py-24">
         <div className="mx-auto max-w-5xl space-y-10 px-4 sm:px-6 lg:px-8">
-          {project.technologies?.length > 0 && (
+          {project.technologies && project.technologies.length > 0 && (
             <div className="flex flex-wrap gap-2">
               {project.technologies.map((tech) => (
                 <span
@@ -146,19 +176,20 @@ function PortfolioDetailInner() {
             </div>
           )}
 
-          {project.image_urls?.length > 0 && (
+          {project.image_urls && project.image_urls.length > 0 && (
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
               {project.image_urls.map((url, idx) => (
                 <div
                   key={`${url}-${idx}`}
-                  className="overflow-hidden rounded-2xl border border-slate-200 bg-slate-50"
+                  className="aspect-[16/10] overflow-hidden rounded-2xl border border-slate-200 bg-slate-50"
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={url}
                     alt={`${project.title} screenshot ${idx + 1}`}
-                    loading="lazy"
-                    className="h-auto w-full object-cover"
+                    loading={idx === 0 ? "eager" : "lazy"}
+                    decoding="async"
+                    className="h-full w-full object-cover"
                   />
                 </div>
               ))}
@@ -186,7 +217,7 @@ export default function PortfolioViewPage() {
     <Suspense
       fallback={
         <section className="mx-auto max-w-5xl px-4 pb-24 pt-36 sm:px-6 lg:px-8">
-          <div className="h-96 animate-pulse rounded-3xl bg-slate-100" />
+          <div className="h-80 animate-pulse rounded-3xl bg-slate-100" />
         </section>
       }
     >

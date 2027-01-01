@@ -1,4 +1,8 @@
-import { getSupabaseAnonKey, getSupabaseUrl, isSupabaseConfigured } from "./client";
+import {
+  getPublicSupabaseAnonKey,
+  getPublicSupabaseUrl,
+  isPublicSupabaseConfigured,
+} from "./public-rest";
 
 export type PublicFormType = "enquiry" | "pilot_request" | "message";
 
@@ -22,7 +26,7 @@ export async function submitPublicForm(params: {
   turnstileToken?: string;
   formStartedAt: number;
 }): Promise<SubmitFormResult> {
-  if (!isSupabaseConfigured()) {
+  if (!isPublicSupabaseConfigured()) {
     return {
       ok: false,
       notConfigured: true,
@@ -31,14 +35,14 @@ export async function submitPublicForm(params: {
     };
   }
 
-  const endpoint = `${getSupabaseUrl().replace(/\/+$/, "")}/functions/v1/submit-public-form`;
+  const endpoint = `${getPublicSupabaseUrl()}/functions/v1/submit-public-form`;
 
   try {
     const res = await fetch(endpoint, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        apikey: getSupabaseAnonKey(),
+        apikey: getPublicSupabaseAnonKey(),
       },
       body: JSON.stringify({
         formType: params.formType,

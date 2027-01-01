@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "include": [
+    "/portfolio/*",
+    "/admin/leads/*"
+  ],
+  "exclude": [
+    "/portfolio/",
+    "/portfolio/index.html",
+    "/portfolio/index.txt",
+    "/portfolio/__next*",
+    "/portfolio/view",
+    "/portfolio/view/*",
+    "/admin/leads/",
+    "/admin/leads/index.html",
+    "/admin/leads/index.txt",
+    "/admin/leads/__next*",
+    "/admin/leads/view",
+    "/admin/leads/view/*"
+  ]
+}

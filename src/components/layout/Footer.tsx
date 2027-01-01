@@ -104,6 +104,7 @@ export function Footer() {
                 <li key={item.href}>
                   <Link
                     href={item.href}
+                    prefetch={false}
                     className="text-slate-300 transition-colors hover:text-white focus-ring rounded"
                   >
                     {item.label}
@@ -122,6 +123,7 @@ export function Footer() {
                 <li key={item.href}>
                   <Link
                     href={item.href}
+                    prefetch={false}
                     className="text-slate-300 transition-colors hover:text-white focus-ring rounded"
                   >
                     {item.label}
@@ -146,6 +148,7 @@ export function Footer() {
                 <li key={item.href}>
                   <Link
                     href={item.href}
+                    prefetch={false}
                     className="text-slate-300 transition-colors hover:text-white focus-ring rounded"
                   >
                     {item.label}
@@ -163,6 +166,7 @@ export function Footer() {
           </p>
           <Link
             href="/admin/login"
+            prefetch={false}
             className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-slate-400 transition-colors hover:bg-white/5 hover:text-slate-200 focus-ring"
           >
             <Lock className="h-3.5 w-3.5" aria-hidden="true" />

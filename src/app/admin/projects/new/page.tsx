@@ -7,6 +7,7 @@ import { ArrowLeft, Loader2, Save } from "lucide-react";
 import { AdminShell } from "@/components/admin/AdminShell";
 import { ImageUploader } from "@/components/admin/ImageUploader";
 import { getSupabaseBrowserClient } from "@/lib/supabase/client";
+import { invalidateProjectsCache } from "@/components/sections/PortfolioShowcase";
 import { projectSchema, slugify } from "@/lib/validation/schemas";
 
 export default function AdminNewProjectPage() {
@@ -65,6 +66,7 @@ export default function AdminNewProjectPage() {
       return;
     }
 
+    invalidateProjectsCache();
     router.replace("/admin/projects");
   }
 
