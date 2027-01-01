@@ -82,9 +82,7 @@ export function PortfolioShowcase({
           <p className="mt-3 text-sm leading-relaxed text-slate-600">
             VYOM Websolutions publishes only genuine, authorized project builds
             and real screenshots — never fabricated mockups or invented metrics.
-            {isSupabaseConfigured()
-              ? " Authorized projects added and published in the Admin Portal appear here automatically."
-              : " Connect Supabase and publish projects via Admin → Projects to populate this showcase."}
+            Case studies will appear here as approved projects go live.
           </p>
           <div className="mt-7 grid grid-cols-1 gap-3 text-left sm:grid-cols-3">
             {[

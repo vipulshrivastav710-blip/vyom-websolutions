@@ -45,8 +45,7 @@ export function ContactClient() {
                 Contact details
               </h2>
               <p className="mt-2 text-xs leading-relaxed text-slate-500">
-                All contact channels are configurable through the protected Admin
-                Portal without changing source code.
+                Use the project enquiry form for the fastest, tracked response.
               </p>
 
               <div className="mt-5 space-y-4 text-sm text-ink">
@@ -63,7 +62,8 @@ export function ContactClient() {
                       </a>
                     ) : (
                       <p className="text-xs text-slate-500">
-                        Not configured yet — set in Admin → Settings. Use the enquiry form.
+                        Reach us via the project enquiry form — our verified
+                        direct email will be listed here once published.
                       </p>
                     )}
                   </div>

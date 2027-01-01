@@ -31,10 +31,9 @@ export function WhatsAppButton({
       <div
         className={`rounded-xl border border-dashed border-slate-300 bg-slate-50 px-4 py-3 text-xs leading-relaxed text-slate-600 ${className}`}
       >
-        <span className="font-semibold text-navy-950">WhatsApp not configured yet.</span>{" "}
-        Add a verified business number in <span className="font-mono">Admin → Settings</span>{" "}
-        (or <span className="font-mono">NEXT_PUBLIC_WHATSAPP_NUMBER</span>) to enable direct
-        WhatsApp chat. No unverified phone number is hardcoded.
+        <span className="font-semibold text-navy-950">Direct WhatsApp coming soon.</span>{" "}
+        Use the project enquiry form on this page to reach us securely while we
+        finalize our verified business number.
       </div>
     );
   }
