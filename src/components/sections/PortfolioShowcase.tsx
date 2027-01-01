@@ -250,7 +250,9 @@ export function PortfolioShowcase({
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1 text-xs font-medium text-slate-500 hover:text-navy-950 focus-ring rounded"
                     >
-                      <span>Live</span>
+                      <span>
+                        {project.project_url.includes("github.com") ? "GitHub" : "Live"}
+                      </span>
                       <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                     </a>
                   )}

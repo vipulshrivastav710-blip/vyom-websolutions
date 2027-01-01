@@ -145,7 +145,11 @@ function PortfolioDetailInner() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-xl bg-electric-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-500 focus-ring"
               >
-                <span>Visit Live Project</span>
+                <span>
+                  {project.project_url.includes("github.com")
+                    ? "View on GitHub"
+                    : "Visit Live Project"}
+                </span>
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </a>
             )}
