@@ -663,6 +663,10 @@ export const NAV_LINKS = [
 
 export const SITE_STATIC_ROUTES = [
   "/",
+  "/marketplace",
+  "/solutions",
+  "/ai-labs",
+  "/developers",
   "/about",
   "/services",
   "/services/web-development",

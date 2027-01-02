@@ -32,9 +32,9 @@ export function buildPageMetadata({
     },
     openGraph: {
       type: "website",
-      locale: "en_IN",
+      locale: "en_US",
       url: canonical,
-      siteName: "VYOM Websolutions",
+      siteName: "VYOM Digital Products",
       title,
       description,
       images: [
@@ -42,7 +42,7 @@ export function buildPageMetadata({
           url: `${SITE_URL}/images/og-default.svg`,
           width: 1200,
           height: 630,
-          alt: "VYOM Websolutions — Technology that moves your business forward.",
+          alt: "VYOM Digital Products — Build once. Deploy everywhere. Scale globally.",
         },
       ],
     },
@@ -62,20 +62,22 @@ export function buildOrganizationJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
-    name: "VYOM Websolutions",
+    name: "VYOM Digital Products",
+    alternateName: "VYOM Websolutions",
     url: `${SITE_URL}/`,
     logo: `${SITE_URL}/icons/vyom-mark.svg`,
     description:
-      "AI, SaaS, software development, and digital transformation venture focused on Indian MSMEs and startups.",
-    slogan: "Technology that moves your business forward.",
+      "Global technology platform by VYOM Websolutions spanning SaaS products, a digital product marketplace, enterprise solutions, AI labs, and developer tooling.",
+    slogan: "Build once. Deploy everywhere. Scale globally.",
     founder: {
       "@type": "Person",
       name: "Vipul Shrivastava",
       jobTitle: "Founder & CEO",
     },
-    areaServed: {
-      "@type": "Country",
-      name: "India",
+    areaServed: "Worldwide",
+    address: {
+      "@type": "PostalAddress",
+      addressCountry: "IN",
     },
   };
 }
@@ -93,13 +95,11 @@ export function buildServiceJsonLd(opts: {
     url: absoluteUrl(opts.path),
     provider: {
       "@type": "Organization",
-      name: "VYOM Websolutions",
+      name: "VYOM Digital Products",
+      alternateName: "VYOM Websolutions",
       url: `${SITE_URL}/`,
     },
-    areaServed: {
-      "@type": "Country",
-      name: "India",
-    },
+    areaServed: "Worldwide",
   };
 }
 

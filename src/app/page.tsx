@@ -1,140 +1,238 @@
 import Link from "next/link";
 import {
   ArrowRight,
-  Building2,
-  CheckCircle2,
+  Bot,
+  Boxes,
+  Code2,
   Cpu,
-  Factory,
+  Globe,
+  Layers,
+  Lock,
   ShieldCheck,
   Sparkles,
   Store,
-  UserCheck,
+  Terminal,
+  Workflow,
   Zap,
 } from "lucide-react";
-import {
-  DEVELOPMENT_PROCESS,
-  HOME_FAQS,
-  INDUSTRIES,
-  SERVICES,
-} from "@/config/site";
+import { DIVISIONS, ECOSYSTEM_BRAND } from "@/config/ecosystem";
+import { DEVELOPMENT_PROCESS, HOME_FAQS } from "@/config/site";
 import { buildPageMetadata } from "@/lib/seo/metadata";
-import { HomeHero } from "@/components/sections/HomeHero";
-import { BusinessOsShowcase } from "@/components/sections/BusinessOsShowcase";
 import { PortfolioShowcase } from "@/components/sections/PortfolioShowcase";
+import { BusinessOsShowcase } from "@/components/sections/BusinessOsShowcase";
 import { FaqAccordion } from "@/components/ui/FaqAccordion";
 import { Reveal } from "@/components/ui/Reveal";
-import { ServiceIcon } from "@/components/ui/ServiceIcon";
 
 export const metadata = buildPageMetadata({
-  title: "VYOM Websolutions — AI, SaaS & Software Development",
+  title: "VYOM Digital Products — Build once. Deploy everywhere. Scale globally.",
   description:
-    "Technology that moves your business forward. VYOM Websolutions builds intelligent digital experiences, AI-powered solutions, workflow automation, and business software for Indian MSMEs and startups.",
+    "VYOM Digital Products by VYOM Websolutions unites proprietary SaaS products, a global digital marketplace, enterprise solutions, AI Labs, and developer tooling.",
   path: "/",
 });
 
-const WHY_VYOM = [
+const DIVISION_ICONS = {
+  products: Boxes,
+  marketplace: Store,
+  solutions: Globe,
+  "ai-labs": Bot,
+  developers: Terminal,
+} as const;
+
+const ARCHITECTURE_PILLARS = [
   {
     icon: ShieldCheck,
-    title: "Security-first architecture",
+    title: "Database-enforced security",
     description:
-      "PostgreSQL Row Level Security, role-based access, server-side validation, and strict secret hygiene are built in from day one.",
+      "Every table uses PostgreSQL Row Level Security, role-based access, and server-verified Edge Functions.",
   },
   {
     icon: Zap,
-    title: "Built for real MSME budgets",
+    title: "Edge-first global performance",
     description:
-      "Lean, free-tier friendly cloud foundations keep recurring overhead low while preserving performance and future scalability.",
+      "Static assets and API caching on Cloudflare's global edge keep loads fast from India to anywhere worldwide.",
   },
   {
     icon: Cpu,
-    title: "Practical AI & automation",
+    title: "Provider-independent AI",
     description:
-      "We focus on narrow, grounded workflows that genuinely save time — never flashy buzzwords without operational value.",
+      "Connect Gemini, OpenAI, or future providers strictly behind server-side secrets with graceful fallback.",
   },
   {
-    icon: CheckCircle2,
-    title: "Honest engineering & transparency",
+    icon: Lock,
+    title: "Zero fake commerce or hype",
     description:
-      "No fabricated metrics, no hidden lock-in, and clear labels for every planned or in-development product capability.",
+      "Honest product maturity labels, real GitHub-sourced portfolio projects, and zero simulated payments or reviews.",
   },
 ];
-
-const INDUSTRY_ICONS = {
-  retail: Store,
-  manufacturing: Factory,
-  "professional-services": Building2,
-} as const;
 
 export default function HomePage() {
   return (
     <>
-      {/* 2. Hero */}
-      <HomeHero />
+      {/* 1. Crisp White + Deep Navy Global Technology Hero */}
+      <section className="relative overflow-hidden bg-white pb-20 pt-28 sm:pt-36 lg:pb-28">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 -z-0 h-[560px] bg-[radial-gradient(ellipse_65%_55%_at_75%_20%,rgba(37,99,235,0.10),transparent_65%),radial-gradient(ellipse_55%_45%_at_18%_12%,rgba(34,211,238,0.10),transparent_60%)]"
+        />
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <div className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-surface-light px-3.5 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-navy-950">
+                <Sparkles className="h-3.5 w-3.5 text-electric-600" aria-hidden="true" />
+                <span>Origin: India · Built for Global Scale</span>
+              </div>
 
-      {/* 3. Services Overview */}
-      <section className="bg-white py-20 lg:py-28">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
-            <div className="max-w-2xl">
-              <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-electric-600">
-                Core Capabilities
+              <h1 className="mt-6 font-display text-4xl font-bold leading-[1.06] tracking-tight text-black sm:text-5xl lg:text-[60px]">
+                Build once. Deploy everywhere.{" "}
+                <span className="text-electric-600">Scale globally.</span>
+              </h1>
+
+              <p className="mt-6 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">
+                <strong className="font-semibold text-navy-950">
+                  {ECOSYSTEM_BRAND.platformName}
+                </strong>{" "}
+                (by {ECOSYSTEM_BRAND.companyName}) unites proprietary SaaS platforms,
+                a global digital product marketplace, enterprise client engineering,
+                AI automation labs, and developer tooling in one secure ecosystem.
               </p>
-              <h2 className="mt-3 font-display text-3xl font-bold text-navy-950 sm:text-4xl">
-                Services built to modernize every layer of your business
-              </h2>
+
+              <div className="mt-8 flex flex-wrap items-center gap-3">
+                <Link
+                  href="/marketplace"
+                  prefetch={false}
+                  className="inline-flex items-center gap-2 rounded-xl bg-navy-950 px-6 py-3.5 text-sm font-semibold text-white shadow-[0_12px_28px_rgba(7,20,38,0.18)] transition-colors hover:bg-electric-600 focus-ring"
+                >
+                  <span>Explore Marketplace</span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+                <Link
+                  href="/products/businessos"
+                  prefetch={false}
+                  className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-6 py-3.5 text-sm font-semibold text-navy-950 transition-colors hover:border-navy-950 hover:bg-surface-light focus-ring"
+                >
+                  <span>MSME BusinessOS</span>
+                </Link>
+                <Link
+                  href="/solutions"
+                  prefetch={false}
+                  className="inline-flex items-center gap-1.5 px-3 py-3 text-sm font-semibold text-electric-600 hover:underline focus-ring rounded"
+                >
+                  <span>Custom Solutions</span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              </div>
             </div>
-            <Link
-              href="/services"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-electric-600 hover:text-blue-700 focus-ring rounded"
-            >
-              <span>View all services</span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
+
+            <div className="lg:col-span-5">
+              <div className="rounded-3xl border border-slate-200 bg-navy-grid p-6 text-white shadow-[0_24px_60px_rgba(7,20,38,0.16)] sm:p-7">
+                <div className="flex items-center justify-between border-b border-white/10 pb-4">
+                  <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-cyan-accent">
+                    Ecosystem Stack
+                  </span>
+                  <span className="rounded-full border border-white/15 bg-white/8 px-2.5 py-0.5 font-mono text-[10px] text-slate-200">
+                    5 Divisions
+                  </span>
+                </div>
+                <div className="mt-5 space-y-2.5">
+                  {DIVISIONS.map((div) => {
+                    const Icon = DIVISION_ICONS[div.key];
+                    return (
+                      <Link
+                        key={div.key}
+                        href={div.href}
+                        prefetch={false}
+                        className="group flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-navy-900/60 px-4 py-3 transition-colors hover:border-cyan-accent/45 hover:bg-navy-900"
+                      >
+                        <div className="flex items-center gap-3">
+                          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-white/8 text-cyan-accent">
+                            <Icon className="h-4 w-4" aria-hidden="true" />
+                          </span>
+                          <div>
+                            <p className="font-display text-sm font-semibold text-white">
+                              {div.name}
+                            </p>
+                            <p className="font-mono text-[10px] text-slate-400">
+                              {div.eyebrow}
+                            </p>
+                          </div>
+                        </div>
+                        <ArrowRight className="h-4 w-4 text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:text-cyan-accent" />
+                      </Link>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 2. Five Divisions Overview */}
+      <section className="border-y border-slate-200 bg-surface-light py-20 lg:py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="max-w-2xl">
+            <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-electric-600">
+              Unified Platform
+            </p>
+            <h2 className="mt-3 font-display text-3xl font-bold text-black sm:text-4xl">
+              Five specialized divisions, one cohesive platform
+            </h2>
           </div>
 
           <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {SERVICES.map((service, idx) => (
-              <Reveal key={service.slug} delay={idx * 0.04}>
-                <Link
-                  href={`/services/${service.slug}`}
-                  className="group flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-7 transition-all hover:border-electric-600/40 hover:shadow-[0_14px_34px_rgba(7,20,38,0.06)] focus-ring"
-                >
-                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-surface-light text-electric-600 transition-colors group-hover:bg-electric-600 group-hover:text-white">
-                    <ServiceIcon icon={service.icon} className="h-5 w-5" />
-                  </span>
-                  <h3 className="mt-5 font-display text-xl font-bold text-navy-950 group-hover:text-electric-600">
-                    {service.title}
-                  </h3>
-                  <p className="mt-2.5 flex-1 text-sm leading-relaxed text-slate-600">
-                    {service.summary}
-                  </p>
-                  <span className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-navy-950 group-hover:text-electric-600">
-                    <span>Learn more</span>
-                    <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-                  </span>
-                </Link>
-              </Reveal>
-            ))}
+            {DIVISIONS.map((div, idx) => {
+              const Icon = DIVISION_ICONS[div.key];
+              return (
+                <Reveal key={div.key} delay={idx * 0.04}>
+                  <Link
+                    href={div.href}
+                    prefetch={false}
+                    className="group flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-7 transition-all hover:border-electric-600/40 hover:shadow-[0_12px_32px_rgba(7,20,38,0.06)] focus-ring"
+                  >
+                    <div className="flex items-center justify-between">
+                      <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-navy-950 text-cyan-accent">
+                        <Icon className="h-5 w-5" aria-hidden="true" />
+                      </span>
+                      <span className="font-mono text-[11px] font-medium text-slate-400">
+                        {div.eyebrow}
+                      </span>
+                    </div>
+                    <h3 className="mt-5 font-display text-xl font-bold text-navy-950 group-hover:text-electric-600">
+                      {div.name}
+                    </h3>
+                    <p className="mt-2.5 flex-1 text-sm leading-relaxed text-slate-600">
+                      {div.summary}
+                    </p>
+                    <span className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-navy-950 group-hover:text-electric-600">
+                      <span>Open division</span>
+                      <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                    </span>
+                  </Link>
+                </Reveal>
+              );
+            })}
 
             <Reveal delay={0.2}>
               <Link
-                href="/contact"
-                className="flex h-full flex-col justify-between rounded-2xl bg-navy-grid p-7 text-white transition-transform hover:-translate-y-0.5 focus-ring"
+                href="/portal"
+                prefetch={false}
+                className="flex h-full flex-col justify-between rounded-2xl border border-navy-950 bg-navy-950 p-7 text-white hover:bg-navy-900 focus-ring"
               >
                 <div>
-                  <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-cyan-accent">
-                    Custom Scope
+                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-white/10 text-cyan-accent">
+                    <Layers className="h-5 w-5" aria-hidden="true" />
                   </span>
-                  <h3 className="mt-3 font-display text-xl font-bold">
-                    Website maintenance, portals &amp; tailored software
+                  <h3 className="mt-5 font-display text-xl font-bold">
+                    Customer Portal &amp; BusinessOS
                   </h3>
                   <p className="mt-2.5 text-sm leading-relaxed text-slate-300">
-                    Need help upgrading an existing site, automating spreadsheets, or scoping an MVP? Let&apos;s map a lean plan.
+                    Manage licenses, downloads, invoices, support tickets, and
+                    your isolated MSME BusinessOS workspace in one secure dashboard.
                   </p>
                 </div>
-                <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-cyan-accent">
-                  <span>Start a conversation</span>
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                <span className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-cyan-accent">
+                  <span>Sign in or register</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
                 </span>
               </Link>
             </Reveal>
@@ -142,114 +240,85 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 4. Why Choose VYOM */}
-      <section className="bg-light-grid py-20 lg:py-24">
+      {/* 3. Architecture Pillars */}
+      <section className="bg-white py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
             <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-electric-600">
-              Why VYOM
+              Engineering Standards
             </p>
-            <h2 className="mt-3 font-display text-3xl font-bold text-navy-950 sm:text-4xl">
-              International design standards, grounded startup discipline
+            <h2 className="mt-3 font-display text-3xl font-bold text-black sm:text-4xl">
+              Engineered like a serious global software company
             </h2>
-            <p className="mt-3 text-base text-slate-600">
-              We pair clean product thinking with security and cost awareness so technology stays an asset, not a burden.
-            </p>
           </div>
 
           <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {WHY_VYOM.map((item, idx) => (
-              <Reveal key={item.title} delay={idx * 0.05}>
-                <div className="glass-light h-full rounded-2xl p-6 shadow-xs">
-                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-navy-950 text-cyan-accent">
-                    <item.icon className="h-5 w-5" aria-hidden="true" />
-                  </span>
-                  <h3 className="mt-4 font-display text-lg font-bold text-navy-950">
-                    {item.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                    {item.description}
-                  </p>
-                </div>
-              </Reveal>
+            {ARCHITECTURE_PILLARS.map((item) => (
+              <div
+                key={item.title}
+                className="rounded-2xl border border-slate-200 bg-surface-light p-6"
+              >
+                <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-white text-electric-600 shadow-xs ring-1 ring-slate-200/80">
+                  <item.icon className="h-5 w-5" aria-hidden="true" />
+                </span>
+                <h3 className="mt-4 font-display text-base font-bold text-navy-950">
+                  {item.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                  {item.description}
+                </p>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 5. Featured Product: VYOM BusinessOS */}
+      {/* 4. Flagship Product: MSME BusinessOS */}
       <BusinessOsShowcase compact />
 
-      {/* 6. Industries Served */}
+      {/* 5. Featured Real GitHub-Backed Portfolio */}
       <section className="bg-white py-20 lg:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
-            <div className="max-w-2xl">
+          <div className="mb-10 flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
+            <div>
               <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-electric-600">
-                Industries Served
+                Real Shipped Work
               </p>
-              <h2 className="mt-3 font-display text-3xl font-bold text-navy-950 sm:text-4xl">
-                Focused solutions for growing Indian businesses
+              <h2 className="mt-3 font-display text-3xl font-bold text-black sm:text-4xl">
+                Selected Portfolio
               </h2>
+              <p className="mt-2 max-w-xl text-sm text-slate-600">
+                Live platforms and approved public repositories curated directly
+                through our GitHub Repository Intelligence system.
+              </p>
             </div>
             <Link
-              href="/industries"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-electric-600 hover:text-blue-700 focus-ring rounded"
+              href="/portfolio"
+              prefetch={false}
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-electric-600 hover:text-blue-700"
             >
-              <span>Explore industries</span>
+              <span>View all 10 projects</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
-
-          <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
-            {INDUSTRIES.map((industry) => {
-              const Icon =
-                INDUSTRY_ICONS[industry.slug as keyof typeof INDUSTRY_ICONS] ??
-                Building2;
-              return (
-                <Link
-                  key={industry.slug}
-                  href={`/industries/${industry.slug}`}
-                  className="group rounded-2xl border border-slate-200 bg-surface-light p-7 transition-all hover:border-electric-600/40 hover:bg-white hover:shadow-md focus-ring"
-                >
-                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-white text-electric-600 shadow-xs ring-1 ring-slate-200/80 group-hover:bg-electric-600 group-hover:text-white group-hover:ring-electric-600">
-                    <Icon className="h-5 w-5" aria-hidden="true" />
-                  </span>
-                  <h3 className="mt-5 font-display text-xl font-bold text-navy-950">
-                    {industry.title}
-                  </h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-slate-600">
-                    {industry.summary}
-                  </p>
-                  <span className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-electric-600">
-                    <span>See industry solutions</span>
-                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                  </span>
-                </Link>
-              );
-            })}
-          </div>
+          <PortfolioShowcase limit={3} showFilters={false} />
         </div>
       </section>
 
-      {/* 7. Development Process */}
-      <section className="bg-surface-light py-20 lg:py-24">
+      {/* 6. Delivery Process */}
+      <section className="border-t border-slate-200 bg-surface-light py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
             <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-electric-600">
-              How We Work
+              Delivery Process
             </p>
-            <h2 className="mt-3 font-display text-3xl font-bold text-navy-950 sm:text-4xl">
-              Clear process from concept to launch
+            <h2 className="mt-3 font-display text-3xl font-bold text-black sm:text-4xl">
+              From discovery to global edge deployment
             </h2>
           </div>
-
           <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {DEVELOPMENT_PROCESS.map((item) => (
-              <div
-                key={item.step}
-                className="relative rounded-2xl border border-slate-200 bg-white p-6"
-              >
+              <div key={item.step} className="rounded-2xl border border-slate-200 bg-white p-6">
                 <span className="font-mono text-xs font-bold text-electric-600">
                   {item.step}
                 </span>
@@ -265,80 +334,14 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 8. Selected Project Portfolio */}
-      <section className="bg-white py-20 lg:py-28">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mb-10 flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
-            <div>
-              <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-electric-600">
-                Selected Work
-              </p>
-              <h2 className="mt-3 font-display text-3xl font-bold text-navy-950 sm:text-4xl">
-                Portfolio
-              </h2>
-            </div>
-            <Link
-              href="/portfolio"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-electric-600 hover:text-blue-700 focus-ring rounded"
-            >
-              <span>View full portfolio</span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-          </div>
-          <PortfolioShowcase limit={3} showFilters={false} />
-        </div>
-      </section>
-
-      {/* 9. Founder Introduction */}
-      <section className="bg-surface-light py-20 lg:py-24">
-        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 items-center gap-8 rounded-3xl border border-slate-200 bg-white p-8 shadow-xs md:grid-cols-12 md:p-10">
-            <div className="md:col-span-4">
-              <div className="flex aspect-square max-w-[220px] flex-col items-center justify-center rounded-2xl bg-navy-grid p-6 text-center text-white mx-auto md:mx-0">
-                <UserCheck className="h-10 w-10 text-cyan-accent" aria-hidden="true" />
-                <p className="mt-4 font-display text-lg font-bold">
-                  Vipul Shrivastava
-                </p>
-                <p className="mt-1 font-mono text-[11px] uppercase tracking-wider text-cyan-accent">
-                  Founder &amp; CEO
-                </p>
-              </div>
-            </div>
-            <div className="md:col-span-8">
-              <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-electric-600">
-                Founder&apos;s Note
-              </p>
-              <h2 className="mt-3 font-display text-2xl font-bold text-navy-950 sm:text-3xl">
-                Building thoughtful technology for ambitious Indian businesses
-              </h2>
-              <p className="mt-4 text-sm leading-relaxed text-slate-600 sm:text-base">
-                VYOM Websolutions was founded with a straightforward goal: help
-                Indian MSMEs and startups access reliable websites, practical AI
-                automation, and modern business software without bloated agency
-                overhead or confusing technical jargon.
-              </p>
-              <div className="mt-6 flex flex-wrap items-center gap-4">
-                <Link
-                  href="/about"
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-electric-600 hover:text-blue-700 focus-ring rounded"
-                >
-                  <span>Read our story &amp; values</span>
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 10. FAQ */}
+      {/* 7. FAQ & Quick Capabilities Bar */}
       <section className="bg-white py-20 lg:py-24">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
           <div className="text-center">
             <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-electric-600">
               FAQ
             </p>
-            <h2 className="mt-3 font-display text-3xl font-bold text-navy-950 sm:text-4xl">
+            <h2 className="mt-3 font-display text-3xl font-bold text-black sm:text-4xl">
               Clear answers upfront
             </h2>
           </div>
@@ -348,33 +351,36 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 11. Contact CTA */}
+      {/* 8. Global CTA */}
       <section className="bg-navy-grid py-20 text-white">
         <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
-          <span className="inline-flex items-center gap-2 rounded-full border border-cyan-accent/30 bg-cyan-accent/10 px-3.5 py-1 font-mono text-xs font-medium text-cyan-accent">
-            <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Let&apos;s Build Together</span>
-          </span>
+          <div className="flex flex-wrap justify-center gap-3 text-xs font-mono text-cyan-accent">
+            <span className="inline-flex items-center gap-1"><Code2 className="h-3.5 w-3.5" /> SaaS Products</span>
+            <span className="inline-flex items-center gap-1"><Workflow className="h-3.5 w-3.5" /> AI Automation</span>
+            <span className="inline-flex items-center gap-1"><Globe className="h-3.5 w-3.5" /> Global Ready</span>
+          </div>
           <h2 className="mt-5 font-display text-3xl font-bold leading-tight sm:text-4xl">
-            Have a project, workflow bottleneck, or SaaS idea in mind?
+            Build with VYOM Digital Products
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-base text-slate-300">
-            Share a concise brief through our protected enquiry form. We respond
-            with honest scope options designed around your business stage.
+            Explore our digital marketplace, join the MSME BusinessOS early-access
+            cohort, or commission custom software tailored to your team.
           </p>
-          <div className="mt-8 flex flex-wrap justify-center gap-3.5">
+          <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2 rounded-xl bg-electric-600 px-6 py-3.5 text-sm font-semibold text-white shadow-[0_12px_32px_rgba(37,99,235,0.4)] hover:bg-blue-500 focus-ring"
+              prefetch={false}
+              className="inline-flex items-center gap-2 rounded-xl bg-electric-600 px-6 py-3.5 text-sm font-semibold text-white hover:bg-blue-500"
             >
               <span>Start a Project</span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
-              href="/products/businessos"
-              className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/6 px-6 py-3.5 text-sm font-semibold text-white hover:bg-white/12 focus-ring"
+              href="/portal"
+              prefetch={false}
+              className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/8 px-6 py-3.5 text-sm font-semibold text-white hover:bg-white/14"
             >
-              <span>Explore VYOM BusinessOS</span>
+              <span>Open Customer Portal</span>
             </Link>
           </div>
         </div>

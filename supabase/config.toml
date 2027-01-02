@@ -2,3 +2,12 @@ project_id = "vyom-websolutions"
 
 [functions.submit-public-form]
 verify_jwt = false
+
+[functions.github-sync]
+verify_jwt = false
+
+[functions.ai-gateway]
+verify_jwt = false
+
+[functions.payment-webhook]
+verify_jwt = false

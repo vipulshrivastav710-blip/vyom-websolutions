@@ -17,16 +17,12 @@ export function BrandLogo({
   return (
     <Link
       href="/"
-      aria-label="VYOM Websolutions home"
-      className={`group inline-flex items-center gap-3 focus-ring rounded-xl ${className}`}
+      prefetch={false}
+      aria-label="VYOM Digital Products home"
+      className={`group inline-flex items-center gap-2.5 focus-ring rounded-xl ${className}`}
     >
       <span className="relative flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-navy-950 ring-1 ring-white/15 shadow-sm transition-transform duration-200 group-hover:scale-[1.03]">
-        <svg
-          viewBox="0 0 64 64"
-          className="h-9 w-9"
-          fill="none"
-          aria-hidden="true"
-        >
+        <svg viewBox="0 0 64 64" className="h-9 w-9" fill="none" aria-hidden="true">
           <defs>
             <linearGradient id="vyomMarkGrad" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
               <stop offset="0%" stopColor="#22D3EE" />
@@ -53,15 +49,11 @@ export function BrandLogo({
       </span>
       {!compact && (
         <span className="flex flex-col leading-none">
-          <span
-            className={`font-display text-[15px] font-bold tracking-[0.16em] ${titleColor}`}
-          >
+          <span className={`font-display text-[15px] font-bold tracking-[0.14em] ${titleColor}`}>
             VYOM
           </span>
-          <span
-            className={`mt-1 font-mono text-[9.5px] font-medium uppercase tracking-[0.22em] ${subColor}`}
-          >
-            Websolutions
+          <span className={`mt-1 font-mono text-[9px] font-medium uppercase tracking-[0.18em] ${subColor}`}>
+            Digital Products
           </span>
         </span>
       )}

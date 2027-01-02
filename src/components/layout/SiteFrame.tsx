@@ -5,10 +5,12 @@ import { usePathname } from "next/navigation";
 import { MotionConfig } from "framer-motion";
 import { Header } from "./Header";
 import { Footer } from "./Footer";
+import { PrivacyNotice } from "@/components/ui/PrivacyNotice";
 
 export function SiteFrame({ children }: { children: ReactNode }) {
   const pathname = usePathname();
-  const isAdmin = pathname?.startsWith("/admin");
+  const isAppShell =
+    pathname?.startsWith("/admin") || pathname?.startsWith("/portal/dashboard") || pathname?.startsWith("/portal/businessos");
 
   return (
     <MotionConfig reducedMotion="user">
@@ -18,7 +20,7 @@ export function SiteFrame({ children }: { children: ReactNode }) {
       >
         Skip to main content
       </a>
-      {isAdmin ? (
+      {isAppShell ? (
         <main id="main-content" className="min-h-screen bg-surface-light">
           {children}
         </main>
@@ -29,6 +31,7 @@ export function SiteFrame({ children }: { children: ReactNode }) {
             {children}
           </main>
           <Footer />
+          <PrivacyNotice />
         </div>
       )}
     </MotionConfig>

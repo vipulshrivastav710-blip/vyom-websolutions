@@ -1,54 +1,31 @@
-# VYOM Websolutions — Official Website & Admin Portal
+# VYOM Digital Products — Global Platform, Portal & Command Center
 
-> **Technology that moves your business forward.**
+> **Build once. Deploy everywhere. Scale globally.**  
+> Operated by **VYOM Websolutions** · Founder & CEO: **Vipul Shrivastava** · Origin: India · Market: Global
 
-Production-grade corporate website and protected admin portal for **VYOM Websolutions**, focused on AI, SaaS, software development, and digital transformation for Indian MSMEs and startups.
+Unified technology platform powering five divisions under a single static-edge frontend, Cloudflare Pages Functions, and Supabase PostgreSQL RLS backend:
 
-Built strictly for **zero/low-cost infrastructure (₹0–₹5,000)**:
-- **Frontend:** Next.js 16 (App Router, static export `output: "export"`), React 19, TypeScript, Tailwind CSS v4, Framer Motion, Lucide Icons, Zod.
-- **Hosting:** Cloudflare Pages Free (`https://vyom-websolutions.pages.dev`) + lightweight Pages Functions for clean dynamic detail URLs (`/portfolio/<slug>`, `/admin/leads/<id>`).
-- **Backend & Auth:** Supabase Free Tier (PostgreSQL 17, Row Level Security, Auth, Storage, Edge Functions).
+1. **VYOM Products** (`/products`, `/products/businessos`) — Proprietary SaaS & multi-tenant MSME BusinessOS.
+2. **VYOM Marketplace** (`/marketplace`, `/marketplace/[slug]`) — Global digital product catalog (12 categories, INR/USD, search/filter/sort/compare, reviews, honest empty state until products ship).
+3. **VYOM Solutions** (`/solutions`, `/services/*`, `/industries/*`) — Custom websites, SaaS, automation, and enterprise engineering.
+4. **VYOM AI Labs** (`/ai-labs`) — Provider-independent AI gateway (`gemini` / `openai`) with graceful fallback.
+5. **VYOM Developer Hub** (`/developers`) — Edge Functions, architecture blueprints, API references, and docs.
 
-> **Honesty & Transparency:** No fabricated clients, awards, certifications, testimonials, incorporation claims, phone numbers, or unverified office addresses are included.
+Plus:
+- **GitHub Repository Intelligence** (`/admin/github` → curated `public.projects` portfolio, keeping private repos like `soc-trident-final` private and separating portfolio repos from marketplace SKUs).
+- **Customer Portal** (`/portal`, `/portal/dashboard`, `/portal/businessos`) — Auth, Google OAuth hook, licenses, orders, support tickets, account security, and multi-tenant BusinessOS workspace.
+- **Admin Command Center** (`/admin/*`) — 15 protected routes for overview metrics, leads, GitHub sync, marketplace, orders/licenses/subscriptions/coupons, clients, CMS, settings, audit logs, and security.
 
-## Repository Structure
+> **Honesty & Transparency:** Zero fabricated products, fake reviews, fake customers, fake revenue, fake payment success, awards, or incorporation claims.
 
-```text
-├── src/
-│   ├── app/                  # Public & /admin App Router pages, sitemap.ts, robots.ts, icon.svg
-│   ├── components/
-│   │   ├── layout/           # Header, Footer, SiteFrame
-│   │   ├── ui/               # BrandLogo, WhatsAppButton, TurnstileWidget, Breadcrumbs, FaqAccordion
-│   │   ├── sections/         # HomeHero, BusinessOsShowcase, PortfolioShowcase, Forms, Templates
-│   │   └── admin/            # AdminShell (server-verified guard), ImageUploader
-│   ├── config/site.ts        # Editable defaults, services, industries, FAQs, routes
-│   ├── hooks/useSiteSettings.ts
-│   ├── lib/
-│   │   ├── supabase/         # Browser client & Edge Function form caller
-│   │   ├── validation/       # Zod schemas, CSV injection protection, slugify
-│   │   └── seo/              # Metadata, canonical URLs, JSON-LD builders
-│   ├── styles/globals.css
-│   └── types/database.ts
-├── functions/                # Cloudflare Pages Functions for /portfolio/<slug> & /admin/leads/<id>
-├── supabase/
-│   ├── migrations/           # SQL schema, RLS, triggers, storage bucket, rate-limit RPC, defaults
-│   ├── functions/            # submit-public-form Edge Function (rate limit, Turnstile, Resend optional)
-│   ├── tests/                # pgTAP RLS security verification suite
-│   ├── config.toml
-│   └── setup-admin.sql       # Manual secure admin role assignment
-├── public/
-│   ├── images/               # Custom SVGs (og-default, hero-architecture, businessos-preview)
-│   ├── icons/                # VYOM brand mark SVG
-│   └── _headers              # Security headers & noindex for /admin/*
-└── docs/
-    ├── setup.md
-    ├── deployment.md
-    ├── security.md
-    ├── admin-guide.md
-    └── environment-variables.md
-```
+## Tech Stack
 
-## Quick Start (Local Development)
+- **Frontend:** Next.js 16 (`output: "export"`, `trailingSlash: true`), React 19, TypeScript, Tailwind CSS v4, Framer Motion, Lucide Icons, Zod.
+- **Public Performance:** Zero `@supabase/supabase-js` on public pages (`src/lib/supabase/public-rest.ts` uses `fetch()` + 2-min SWR cache).
+- **Hosting:** Cloudflare Pages Free (`https://vyom-websolutions.pages.dev`) + Pages Functions (`functions/`).
+- **Backend:** Supabase PostgreSQL 17 (35 RLS-enabled `public` tables), Auth, Storage, and 4 Edge Functions (`submit-public-form`, `github-sync`, `ai-gateway`, `payment-webhook`).
+
+## Quick Start
 
 ```bash
 npm install
@@ -68,8 +45,10 @@ npm run verify      # Runs all three checks
 
 ## Documentation
 
+- [Architecture Overview](./docs/architecture.md)
 - [Setup Guide](./docs/setup.md)
 - [Cloudflare Pages Deployment Guide](./docs/deployment.md)
 - [Environment Variables](./docs/environment-variables.md)
 - [Security Architecture & Checklist](./docs/security.md)
 - [Admin Portal Guide](./docs/admin-guide.md)
+- [Testing & QA Report](./docs/testing-report.md)

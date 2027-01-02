@@ -2,6 +2,7 @@
   "version": 1,
   "include": [
     "/portfolio/*",
+    "/marketplace/*",
     "/admin/leads/*"
   ],
   "exclude": [
@@ -11,6 +12,12 @@
     "/portfolio/__next*",
     "/portfolio/view",
     "/portfolio/view/*",
+    "/marketplace/",
+    "/marketplace/index.html",
+    "/marketplace/index.txt",
+    "/marketplace/__next*",
+    "/marketplace/view",
+    "/marketplace/view/*",
     "/admin/leads/",
     "/admin/leads/index.html",
     "/admin/leads/index.txt",

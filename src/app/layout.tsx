@@ -32,21 +32,21 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(`${SITE_URL}/`),
   title: {
-    default: "VYOM Websolutions — AI, SaaS & Software Development",
-    template: "%s | VYOM Websolutions",
+    default: "VYOM Digital Products — Build once. Deploy everywhere. Scale globally.",
+    template: "%s | VYOM Digital Products",
   },
   description:
-    "VYOM Websolutions builds intelligent digital experiences, AI-powered solutions, workflow automation, and business software for Indian MSMEs and startups.",
+    "VYOM Digital Products by VYOM Websolutions builds proprietary SaaS, digital products, AI labs systems, developer tools, and enterprise software for global businesses.",
   openGraph: {
     type: "website",
-    locale: "en_IN",
-    siteName: "VYOM Websolutions",
+    locale: "en_US",
+    siteName: "VYOM Digital Products",
     images: [
       {
         url: "/images/og-default.svg",
         width: 1200,
         height: 630,
-        alt: "VYOM Websolutions",
+        alt: "VYOM Digital Products — Build once. Deploy everywhere. Scale globally.",
       },
     ],
   },
